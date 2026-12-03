@@ -2,9 +2,9 @@
 
 Runnable code examples for building product reviews, UGC and loyalty into your own storefront with [Cevoid](https://cevoid.com) and the [Storefront API](https://docs.cevoid.com/developers/storefront-api). Each example is a small standalone project with a step-by-step guide on [docs.cevoid.com](https://docs.cevoid.com/developers).
 
-| Example | What it builds | Stack | Guide |
-|---|---|---|---|
-| [React product reviews widget](reviews/react-product-reviews) | A product reviews section: star ratings, rating filters, customer photos, sorting and pagination | React, TypeScript, TanStack Query | [Guide](https://docs.cevoid.com/developers/guides/react-product-reviews) |
+| Example | What it builds | Stack | Live demo | Guide |
+|---|---|---|---|---|
+| [React product reviews widget](reviews/react-product-reviews) | A product reviews section: star ratings, rating filters, customer photos, sorting and pagination | React, TypeScript, TanStack Query | [Demo](https://examples.cevoid.com/reviews/react-product-reviews/) | [Guide](https://docs.cevoid.com/developers/guides/react-product-reviews) |
 
 ## Running an example
 
@@ -21,6 +21,10 @@ npm run dev
 The values in each `.env.example` point at Void & Oak, Cevoid's demo store, so every example runs before you add your own keys.
 
 Examples use publishable keys (`cev_pk_...`) only, which are safe in the browser. Never commit a secret key.
+
+## Live demos
+
+Every example runs live at [examples.cevoid.com](https://examples.cevoid.com), built from `main` with the values in its `.env.example`. `npm run build` in the repository root builds them all into one static site in `site/`, each at its own path: `reviews/react-product-reviews` is served at `/reviews/react-product-reviews/`. A new example joins the site when it is listed in `examples.json`.
 
 ## Questions and issues
 

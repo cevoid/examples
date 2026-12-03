@@ -1,0 +1,9 @@
+[
+  {
+    "path": "reviews/react-product-reviews",
+    "title": "React product reviews widget",
+    "description": "A product reviews section: star ratings, rating filters, customer photos, sorting and pagination.",
+    "stack": "React, TypeScript, TanStack Query",
+    "guide": "https://docs.cevoid.com/developers/guides/react-product-reviews"
+  }
+]

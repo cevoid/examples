@@ -6,7 +6,7 @@ Use it as a starting point for product reviews in a headless or custom storefron
 
 ![A React product reviews section: a 4.1 average rating from 1,022 reviews, a bar per star rating, a grid of customer photos, a sort menu and the first reviews with verified buyer marks](images/reviews-section.webp)
 
-**Step-by-step guide:** [Build a custom product reviews widget with React](https://docs.cevoid.com/developers/guides/react-product-reviews)
+**Live demo:** [examples.cevoid.com/reviews/react-product-reviews](https://examples.cevoid.com/reviews/react-product-reviews/) · **Step-by-step guide:** [Build a custom product reviews widget with React](https://docs.cevoid.com/developers/guides/react-product-reviews)
 
 ## Features
 

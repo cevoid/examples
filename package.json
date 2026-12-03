@@ -1,0 +1,12 @@
+{
+  "name": "cevoid-examples",
+  "private": true,
+  "description": "Builds every example into one static site for examples.cevoid.com.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

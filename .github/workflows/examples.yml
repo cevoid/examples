@@ -1,0 +1,37 @@
+name: Examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, so an API change that breaks an example shows up even without a commit here.
+    - cron: '0 6 * * 1'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - reviews/react-product-reviews
+    defaults:
+      run:
+        working-directory: ${{ matrix.example }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+      - name: Check the Storefront API still answers as the example expects
+        if: matrix.example == 'reviews/react-product-reviews'
+        run: |
+          set -a; . ./.env.example; set +a
+          curl -fsS "https://api.widget.cevoid.com/v1/products/${VITE_CEVOID_PRODUCT_REF}/reviews?limit=1" \
+            -H "Authorization: Bearer ${VITE_CEVOID_PUBLISHABLE_KEY}" | node -e '
+              const r = JSON.parse(require("fs").readFileSync(0, "utf8"))
+              if (!Array.isArray(r.data?.reviews) || typeof r.data.matched_count !== "number") process.exit(1)
+              console.log("ok:", r.data.matched_count, "reviews")'

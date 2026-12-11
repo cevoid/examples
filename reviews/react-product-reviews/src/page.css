@@ -1,0 +1,25 @@
+/*
+ * The demo page around the reviews section. It follows the visitor's light or dark setting
+ * by overriding the section's custom properties, the same way you would match your store's theme.
+ */
+:root {
+  color-scheme: light dark;
+}
+body {
+  background: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0a0a0a;
+  }
+  .cr-reviews {
+    --cr-text: #f5f5f4;
+    --cr-muted: #a1a1a1;
+    --cr-border: #262626;
+    --cr-surface: #0a0a0a;
+    --cr-subtle: #171717;
+    --cr-accent: #f5f5f4;
+    --cr-star-empty: #404040;
+  }
+}

@@ -3,6 +3,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { CevoidApiError } from './reviews'
+import './page.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

@@ -5,5 +5,13 @@
     "description": "A product reviews section: star ratings, rating filters, customer photos, sorting and pagination.",
     "stack": "React, TypeScript, TanStack Query",
     "guide": "https://docs.cevoid.com/developers/guides/react-product-reviews"
+  },
+  {
+    "path": "reviews/nextjs-company-testimonials",
+    "title": "Next.js customer testimonials",
+    "description": "A row of testimonials from verified company reviews, rendered on the server so the text is in the HTML, plus a classic grid, a 3D ring and a bold Pop style.",
+    "stack": "Next.js, React Server Components, TypeScript",
+    "guide": "https://docs.cevoid.com/developers/guides/nextjs-company-testimonials",
+    "framework": "next"
   }
 ]

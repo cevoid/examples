@@ -1,0 +1,184 @@
+/*
+ * The ring of testimonials. Colors and sizes are custom properties, and the cards drawn in
+ * WebGL read the same ones, so override them to theme the whole ring.
+ */
+.cto {
+  --cto-text: #0a0a0a;
+  --cto-muted: #6f6f6f;
+  --cto-border: #e8e8e8;
+  --cto-surface: #ffffff;
+  /* The back of the cards in the ring. */
+  --cto-back: #f1f1ef;
+  --cto-max-width: 1200px;
+  --cto-stage-height: clamp(460px, 52vw, 620px);
+  /* Stars.tsx reads these two. */
+  --ct-star: #fbbf24;
+  --ct-star-empty: #d9d9d9;
+
+  position: relative;
+  padding: 24px 0 72px;
+  overflow: hidden;
+  color: var(--cto-text);
+}
+.cto * {
+  box-sizing: border-box;
+}
+.cto .ct-stars {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.cto .ct-stars svg {
+  display: block;
+}
+
+.cto-head,
+.cto-footer {
+  max-width: var(--cto-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+.cto-heading {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.cto-score {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--cto-muted);
+  font-size: 15px;
+}
+.cto-score strong {
+  color: var(--cto-text);
+  font-weight: 600;
+}
+
+/* The stage: the canvas, with the reflection under the ring fading out at the bottom. */
+.cto-stage {
+  position: relative;
+  height: var(--cto-stage-height);
+  margin-top: 8px;
+}
+.cto-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 99%),
+    linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.cto-stage[data-state='ready'] .cto-canvas {
+  opacity: 1;
+}
+.cto-controls {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.cto-button {
+  min-width: 44px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--cto-border);
+  border-radius: 999px;
+  background: var(--cto-surface);
+  color: var(--cto-text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cto-button:hover {
+  border-color: var(--cto-muted);
+}
+.cto-button:focus-visible {
+  outline: 2px solid var(--cto-text);
+  outline-offset: 2px;
+}
+.cto-play {
+  min-width: 80px;
+}
+
+/* The HTML testimonials stay in the page for search engines and screen readers. */
+.cto-sr,
+.cto:not([data-fallback]) .cto-list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Without WebGL (or JavaScript, see the page's noscript): the same testimonials as a grid. */
+.cto-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  max-width: var(--cto-max-width);
+  margin: 40px auto 0;
+  padding: 0 24px;
+  list-style: none;
+}
+.cto-card {
+  padding: 24px;
+  border: 1px solid var(--cto-border);
+  border-radius: 16px;
+  background: var(--cto-surface);
+}
+.cto-card figure,
+.cto-card blockquote {
+  margin: 0;
+}
+.cto-card blockquote p {
+  margin: 12px 0 0;
+  line-height: 1.55;
+}
+.cto-title {
+  font-weight: 600;
+}
+.cto-card figcaption {
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.cto-meta {
+  display: block;
+  color: var(--cto-muted);
+  font-weight: 400;
+}
+
+.cto-footer {
+  margin-top: 32px;
+  color: var(--cto-muted);
+  font-size: 13px;
+}
+.cto-footer p {
+  margin: 0;
+}
+.cto-all {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--cto-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .cto {
+    --cto-stage-height: 480px;
+  }
+}

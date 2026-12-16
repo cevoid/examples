@@ -1,0 +1,210 @@
+/*
+ * The testimonials: a serif heading, one row of cards divided by hairlines, muted sage
+ * stars and plenty of white space. Every color, font and size is a custom property:
+ * override them in your own stylesheet to match your store. Set --ct-serif to your
+ * serif, such as Cormorant Garamond.
+ */
+.ct-testimonials {
+  --ct-serif: Georgia, 'Times New Roman', serif;
+  --ct-text: #1f1f1f;
+  --ct-body: #3d3d3d;
+  --ct-muted: #767676;
+  --ct-line: #e8e6e2;
+  --ct-gap: 40px;
+  /* Stars.tsx reads these two. */
+  --ct-star: #6f9f8a;
+  --ct-star-empty: #dce3df;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 96px 40px;
+  color: var(--ct-text);
+}
+.ct-testimonials *,
+.ct-testimonials *::before,
+.ct-testimonials *::after {
+  box-sizing: inherit;
+}
+.ct-testimonials .ct-stars {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.ct-testimonials .ct-stars svg {
+  display: block;
+}
+
+.ct-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+.ct-heading {
+  margin: 0;
+  font-family: var(--ct-serif);
+  font-size: clamp(36px, 4.4vw, 54px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.ct-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  color: var(--ct-muted);
+  font-size: 14px;
+}
+
+.ct-arrows {
+  display: flex;
+  gap: 8px;
+}
+.ct-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ct-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ct-text);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    opacity 0.2s;
+}
+.ct-arrow:hover:not(:disabled) {
+  border-color: var(--ct-text);
+}
+.ct-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ct-arrow:focus-visible,
+.ct-list:focus-visible,
+.ct-all:focus-visible {
+  outline: 2px solid var(--ct-text);
+  outline-offset: 3px;
+}
+.ct-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One row: three and a bit cards show, so it is clear the row goes on. */
+.ct-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ct-list::-webkit-scrollbar {
+  display: none;
+}
+/* A soft fade on the right edge says the row goes on. */
+.ct-list:not([data-end]) {
+  mask-image: linear-gradient(to right, #000 calc(100% - 96px), transparent);
+}
+/* The hairline sits on each card's right, so a card snapped to the start lines up
+   with the heading. */
+.ct-card {
+  flex: 0 0 calc((100% - var(--ct-gap) * 3) / 3.25);
+  margin-right: var(--ct-gap);
+  padding: 4px var(--ct-gap) 4px 0;
+  border-right: 1px solid var(--ct-line);
+  scroll-snap-align: start;
+}
+.ct-card:last-child {
+  margin-right: 0;
+  border-right: 0;
+}
+.ct-card figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+}
+.ct-quote {
+  margin: 20px 0 0;
+}
+.ct-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ct-body {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ct-body);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
+.ct-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 28px;
+  font-size: 13px;
+}
+.ct-name {
+  font-weight: 500;
+}
+.ct-meta {
+  color: var(--ct-muted);
+}
+
+.ct-footer {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ct-line);
+  text-align: center;
+}
+.ct-all {
+  color: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Phones: a card and a bit, swipeable, and no arrows. */
+@media (max-width: 720px) {
+  .ct-testimonials {
+    --ct-gap: 24px;
+    padding: 64px 24px;
+  }
+  .ct-head {
+    margin-bottom: 40px;
+  }
+  .ct-arrows {
+    display: none;
+  }
+  .ct-card {
+    flex-basis: 80%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-arrow {
+    transition: none;
+  }
+}

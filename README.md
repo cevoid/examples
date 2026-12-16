@@ -5,6 +5,7 @@ Runnable code examples for building product reviews, UGC and loyalty into your o
 | Example | What it builds | Stack | Live demo | Guide |
 |---|---|---|---|---|
 | [React product reviews widget](reviews/react-product-reviews) | A product reviews section: star ratings, rating filters, customer photos, sorting and pagination | React, TypeScript, TanStack Query | [Demo](https://examples.cevoid.com/reviews/react-product-reviews/) | [Guide](https://docs.cevoid.com/developers/guides/react-product-reviews) |
+| [Next.js customer testimonials](reviews/nextjs-company-testimonials) | A row of testimonials from verified company reviews, rendered on the server, plus a classic grid, a 3D ring and a bold Pop style | Next.js, React Server Components, TypeScript | [Demo](https://examples.cevoid.com/reviews/nextjs-company-testimonials/) | [Guide](https://docs.cevoid.com/developers/guides/nextjs-company-testimonials) |
 
 ## Running an example
 

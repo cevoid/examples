@@ -1,0 +1,112 @@
+/*
+ * The demo page: only the widget, in the middle of the screen, always light. Dark
+ * mode overrides the components' custom properties, the same way you would match
+ * your store's theme; it is on with ?theme=dark.
+ */
+:root {
+  color-scheme: light;
+  --demo-bg: #ffffff;
+}
+body {
+  margin: 0;
+  background: var(--demo-bg);
+  color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+}
+.demo-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+}
+.demo-main > * {
+  width: 100%;
+}
+
+/* The switcher between the versions, floating at the bottom. */
+.demo-variants {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--demo-bg) 80%, transparent);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  transform: translateX(-50%);
+}
+.demo-variants a {
+  padding: 6px 14px;
+  white-space: nowrap;
+  border-radius: 999px;
+  color: inherit;
+  opacity: 0.6;
+  text-decoration: none;
+}
+.demo-variants a:hover,
+.demo-variants a[aria-current='page'] {
+  opacity: 1;
+}
+.demo-variants a[aria-current='page'] {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+@media (max-width: 640px) {
+  .demo-variants {
+    font-size: 12px;
+  }
+  .demo-variants a {
+    padding: 6px 9px;
+  }
+}
+
+/* Dark mode, for screenshots: open any demo with ?theme=dark. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --demo-bg: #0a0a0a;
+}
+:root[data-theme='dark'] body {
+  color: #f5f5f4;
+}
+:root[data-theme='dark'] .ctc-testimonials {
+  --ctc-text: #f5f5f4;
+  --ctc-muted: #a1a1a1;
+  --ctc-border: #262626;
+  --ctc-surface: #0a0a0a;
+  --ctc-subtle: #171717;
+  --ct-star-empty: #404040;
+}
+:root[data-theme='dark'] .cto {
+  --cto-text: #f5f5f4;
+  --cto-muted: #a1a1a1;
+  --cto-border: #2a2a2a;
+  --cto-surface: #151515;
+  --cto-back: #1d1d1d;
+  --ct-star-empty: #404040;
+}
+
+:root[data-theme='dark'] .ct-testimonials {
+  --ct-text: #f2f1ee;
+  --ct-body: #cfcfcf;
+  --ct-muted: #9a9a9a;
+  --ct-line: #2a2a2a;
+  --ct-star-empty: #3a403d;
+}
+
+/* The Pop demos: paper behind the widget, and the display font for pop.css. */
+.demo-pop {
+  background: #fff4e0;
+  --ctp-display: var(--font-pop);
+}
+.demo-pop .ctp {
+  --ctp-display: var(--font-pop);
+}
+
+/* The serif for the testimonials' heading, from serif-font.ts. */
+.ct-testimonials {
+  --ct-serif: var(--font-serif), Georgia, serif;
+}

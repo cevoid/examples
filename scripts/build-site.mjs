@@ -3,7 +3,7 @@
 // Each example builds with the values in its .env.example, the same demo
 // store values a fresh clone runs with. Run: npm run build
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -34,7 +34,13 @@ for (const example of examples) {
   run(dir, ['ci', '--no-audit', '--no-fund'])
   // .env.example first, so a local .env cannot leak into the deployed demo.
   const env = { ...process.env, ...readEnv(path.join(dir, '.env.example')) }
-  run(dir, ['run', 'build', '--', '--base', base, '--outDir', path.join(site, example.path), '--emptyOutDir'], env)
+  if (example.framework === 'next') {
+    // Next.js exports static HTML to out/ when EXAMPLES_BASE_PATH is set (next.config.ts).
+    run(dir, ['run', 'build'], { ...env, EXAMPLES_BASE_PATH: base.slice(0, -1) })
+    cpSync(path.join(dir, 'out'), path.join(site, example.path), { recursive: true })
+  } else {
+    run(dir, ['run', 'build', '--', '--base', base, '--outDir', path.join(site, example.path), '--emptyOutDir'], env)
+  }
 }
 
 const escape = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])

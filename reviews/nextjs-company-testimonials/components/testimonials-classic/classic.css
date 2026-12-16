@@ -1,0 +1,171 @@
+/*
+ * The classic wall. Every color, size and font it uses is a custom property.
+ * Override them in your own stylesheet to match your store.
+ */
+.ctc-testimonials {
+  --ctc-font: inherit;
+  --ctc-text: #0a0a0a;
+  --ctc-muted: #6f6f6f;
+  --ctc-border: #e8e8e8;
+  --ctc-surface: #ffffff;
+  --ctc-subtle: #f5f5f4;
+  --ct-star: #fbbf24;
+  --ct-star-empty: #d9d9d9;
+  --ctc-radius: 0px;
+  --ctc-max-width: 1200px;
+
+  font-family: var(--ctc-font);
+  color: var(--ctc-text);
+  box-sizing: border-box;
+}
+.ctc-testimonials * {
+  box-sizing: border-box;
+}
+
+.ctc-testimonials .ct-stars {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.ctc-testimonials .ct-stars svg {
+  display: block;
+}
+
+/* Testimonials */
+.ctc-testimonials {
+  max-width: var(--ctc-max-width);
+  margin: 0 auto;
+  padding: 96px 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.ctc-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 48px;
+}
+.ctc-heading {
+  margin: 0;
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 20ch;
+}
+.ctc-subheading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--ctc-muted);
+}
+
+.ctc-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ctc-card {
+  display: flex;
+  border: 1px solid var(--ctc-border);
+  border-radius: var(--ctc-radius);
+  background: var(--ctc-surface);
+}
+.ctc-card figure {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 28px;
+}
+.ctc-quote {
+  flex: 1;
+  margin: 0;
+}
+.ctc-title {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.ctc-body {
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ctc-author {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ctc-border);
+  font-size: 13px;
+}
+.ctc-name {
+  font-weight: 600;
+}
+.ctc-meta {
+  color: var(--ctc-muted);
+}
+
+.ctc-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--ctc-muted);
+}
+.ctc-footer p {
+  margin: 0;
+}
+.ctc-all {
+  color: var(--ctc-text);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .ctc-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones: one swipeable row that snaps to each card, with no JavaScript. */
+@media (max-width: 640px) {
+  .ctc-testimonials {
+    padding: 64px 0;
+  }
+  .ctc-header,
+  .ctc-footer {
+    padding: 0 20px;
+  }
+  .ctc-list {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+    scrollbar-width: none;
+  }
+  .ctc-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (forced-colors: active) {
+  .ctc-testimonials .ct-stars path {
+    fill: CanvasText;
+  }
+}

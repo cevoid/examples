@@ -13,5 +13,13 @@
     "stack": "Next.js, React Server Components, TypeScript",
     "guide": "https://docs.cevoid.com/developers/guides/nextjs-company-testimonials",
     "framework": "next"
+  },
+  {
+    "path": "reviews/nextjs-product-card-ratings",
+    "title": "Next.js star ratings on product cards",
+    "description": "A collection page with a star rating on every product card, from one ratings request by SKU, rendered on the server.",
+    "stack": "Next.js, React Server Components, TypeScript",
+    "guide": "https://docs.cevoid.com/developers/guides/nextjs-product-card-ratings",
+    "framework": "next"
   }
 ]

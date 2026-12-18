@@ -1,0 +1,173 @@
+/*
+ * The product grid: calm cards on a warm white, with the rating between the title and
+ * the price. Every color and size is a custom property: set them on .pg-grid, or a parent,
+ * to match your store.
+ */
+.pg-grid {
+  --pg-text: #1c1b19;
+  --pg-muted: #6f6b64;
+  --pg-media: #ece9e4;
+  --pg-badge-bg: #ffffff;
+  --pg-sale: #a63d2a;
+  --pg-star: #1c1b19;
+  --pg-star-empty: #d6d2cb;
+  --pg-columns-min: 200px;
+  --pg-gap: 32px 20px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--pg-columns-min), 1fr));
+  gap: var(--pg-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--pg-text);
+}
+
+.pg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pg-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--pg-media);
+}
+.pg-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+.pg-card:hover .pg-media img {
+  transform: scale(1.03);
+}
+
+.pg-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: var(--pg-badge-bg);
+  color: var(--pg-text);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pg-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+}
+.pg-body p {
+  margin: 0;
+}
+
+.pg-brand {
+  color: var(--pg-muted);
+  font-size: 13px;
+}
+
+.pg-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.pg-title strong {
+  font-weight: 500;
+}
+.pg-title a {
+  color: inherit;
+  text-decoration: none;
+}
+/* The whole card is the link's hit area; the title stays the link's text. */
+.pg-title a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.pg-title a:focus-visible {
+  outline: none;
+}
+.pg-card:has(a:focus-visible) {
+  border-radius: 4px;
+  outline: 2px solid var(--pg-text);
+  outline-offset: 4px;
+}
+
+/* The rating: stars, the average and the review count on one line. */
+.pg-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1;
+}
+.pg-stars {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  color: var(--pg-star-empty);
+}
+.pg-stars svg {
+  display: block;
+  fill: currentColor;
+}
+.pg-stars-filled {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--pg-star);
+}
+.pg-rating-average {
+  font-weight: 500;
+}
+.pg-rating-count {
+  color: var(--pg-muted);
+}
+
+/* margin-top: auto keeps every price on the same line across a row of cards. */
+.pg-body .pg-price {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.pg-price-sale {
+  color: var(--pg-sale);
+}
+.pg-price s {
+  margin-left: 4px;
+  color: var(--pg-muted);
+  font-weight: 400;
+}
+
+.pg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .pg-grid {
+    --pg-columns-min: 150px;
+    --pg-gap: 28px 12px;
+  }
+  .pg-title {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,80 @@
+/*
+ * The demo page: a collection page of Void & Oak, Cevoid's demo store, always light.
+ * Dark mode overrides the grid's custom properties, the same way you would match your
+ * store's theme; it is on with ?theme=dark.
+ */
+:root {
+  color-scheme: light;
+  --demo-bg: #faf9f6;
+  --demo-text: #1c1b19;
+  --demo-muted: #6f6b64;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --demo-bg: #141413;
+  --demo-text: #f2f0ec;
+  --demo-muted: #a19d96;
+}
+:root[data-theme='dark'] .pg-grid {
+  --pg-text: #f2f0ec;
+  --pg-muted: #a19d96;
+  --pg-media: #262624;
+  --pg-badge-bg: #141413;
+  --pg-sale: #e8846f;
+  --pg-star: #f2f0ec;
+  --pg-star-empty: #4a4844;
+}
+
+body {
+  margin: 0;
+  background: var(--demo-bg);
+  color: var(--demo-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.demo-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 32px 80px;
+}
+
+.demo-breadcrumb {
+  color: var(--demo-muted);
+  font-size: 13px;
+}
+.demo-breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+.demo-breadcrumb a:hover {
+  color: var(--demo-text);
+}
+
+.demo-header h1 {
+  margin: 20px 0 8px;
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.demo-header p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--demo-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.demo-count {
+  margin: 40px 0 16px;
+  color: var(--demo-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .demo-main {
+    padding: 24px 16px 56px;
+  }
+  .demo-header h1 {
+    font-size: 32px;
+  }
+}

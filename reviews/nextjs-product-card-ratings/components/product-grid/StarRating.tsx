@@ -4,15 +4,16 @@ const numberFormat = new Intl.NumberFormat('en-US')
 
 /**
  * A product's average rating and review count, for a product card. Five stars filled to
- * the nearest half, then the average and the count. Screen readers get one sentence.
+ * the exact average, then the average and the count. Screen readers get one sentence.
  * A product with no published reviews yet gets nothing, so its card stays clean.
  */
 export function StarRating({ rating }: { rating?: ProductRating }) {
   if (!rating || rating.average_rating === null || rating.rating_count === 0) return null
 
-  const average = rating.average_rating.toFixed(1)
+  // Rounded down to one decimal, so a 4.96 reads 4.9 and never 5.0.
+  const average = (Math.floor(rating.average_rating * 10) / 10).toFixed(1)
   const count = numberFormat.format(rating.rating_count)
-  const filled = (Math.round(rating.average_rating * 2) / 2 / 5) * 100
+  const filled = (rating.average_rating / 5) * 100
 
   return (
     <p className="pg-rating">

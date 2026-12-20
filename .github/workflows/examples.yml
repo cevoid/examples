@@ -17,6 +17,7 @@ jobs:
         example:
           - reviews/react-product-reviews
           - reviews/nextjs-company-testimonials
+          - reviews/nextjs-product-card-ratings
     defaults:
       run:
         working-directory: ${{ matrix.example }}
@@ -45,3 +46,13 @@ jobs:
               const r = JSON.parse(require("fs").readFileSync(0, "utf8"))
               if (!Array.isArray(r.data?.reviews) || typeof r.data.matched_count !== "number") process.exit(1)
               console.log("ok:", r.data.matched_count, "reviews")'
+      - name: Check the ratings endpoint still answers as the example expects
+        if: matrix.example == 'reviews/nextjs-product-card-ratings'
+        run: |
+          set -a; . ./.env.example; set +a
+          curl -fsS "https://api.widget.cevoid.com/v1/product-reviews/ratings?product_refs=VO-0055-AA" \
+            -H "Authorization: Bearer ${CEVOID_PUBLISHABLE_KEY}" | node -e '
+              const r = JSON.parse(require("fs").readFileSync(0, "utf8"))
+              const entry = r.data?.[0]
+              if (!entry || !entry.product_refs?.includes("VO-0055-AA") || typeof entry.rating_count !== "number") process.exit(1)
+              console.log("ok:", entry.rating_count, "ratings")'
